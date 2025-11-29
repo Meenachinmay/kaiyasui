@@ -18,4 +18,20 @@ class SubscriptionViewModel: ObservableObject {
         }
         isLoading = false
     }
+    
+    func deleteSubscription(_ subscription: Subscription) async {
+        guard let subId = subscription.id else { return }
+        
+        isLoading = true
+        errorMessage = nil
+        do {
+            try await APIService.shared.deleteSubscription(id: subId)
+            if let index = subscriptions.firstIndex(where: { $0.id == subId }) {
+                subscriptions.remove(at: index)
+            }
+        } catch {
+            errorMessage = "Failed to delete: \(error.localizedDescription)"
+        }
+        isLoading = false
+    }
 }

@@ -93,6 +93,22 @@ class APIService {
             throw APIError.decodingError
         }
     }
+
+    func deleteSubscription(id: String) async throws {
+        guard let url = URL(string: "\(baseURL)/subscriptions/\(id)") else {
+            throw APIError.invalidURL
+        }
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = "DELETE"
+        
+        let (_, response) = try await URLSession.shared.data(for: request)
+        
+        guard let httpResponse = response as? HTTPURLResponse,
+              (200...299).contains(httpResponse.statusCode) else {
+            throw APIError.invalidResponse
+        }
+    }
     
     // MARK: - User Creation (Sync with Backend)
     
