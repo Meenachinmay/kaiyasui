@@ -1,0 +1,9 @@
+match /databases/{database}/documents {
+  match /notifications/{notificationId} {
+    // Allow users to read and update their own notifications (based on email)
+    allow read, update: if request.auth != null && resource.data.user_email == request.auth.token.email;
+    
+    // Allow the backend (Service Account) to write (Note: Admin SDK bypasses rules, so this 'create' is for testing or other clients)
+    allow create: if false; 
+  }
+}
